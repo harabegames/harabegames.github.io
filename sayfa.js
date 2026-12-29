@@ -39,3 +39,11 @@ for (const b of sec('[data-kopya]')) b.onclick = async () => {
   catch { getSelection().selectAllChildren(k); b.textContent = 'Seçildi, Ctrl+C'; }
   setTimeout(() => { b.textContent = 'Kopyala'; }, 2000);
 };
+
+// Paylaş: telefonda paylaşım penceresi, yoksa adresi kopyalar
+document.getElementById('paylas').onclick = async () => {
+  const url = 'https://harabegames.github.io/', d = document.getElementById('paylasYazi');
+  if (navigator.share) { try { await navigator.share({ title: 'Harabe Games', text: 'Arkadaşlarla oynanan ücretsiz Türkçe oyunlar', url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  try { await navigator.clipboard.writeText(url); d.textContent = 'Site adresi kopyalandı. Arkadaşına yapıştırıp gönder.'; }
+  catch { d.textContent = `Kopyalanamadı. Adres: ${url}`; }
+};
