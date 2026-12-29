@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="tr" data-oyun="kaporayi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harabe Games: arkadaşlarınla oynanan ücretsiz oyunlar</title>
+<meta name="description" content="Üç Türkçe parti oyunu, tek kurulum. Windows için ücretsiz indir.">
+<meta name="theme-color" content="#0d4f5c">
+<meta property="og:title" content="Harabe Games">
+<meta property="og:description" content="Üç Türkçe parti oyunu, tek kurulum. Ücretsiz.">
+<link rel="icon" href="gorsel/simge.png">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#icerik">İçeriğe geç</a>
+<nav aria-label="Ana menü">
+  <a class="tabela" href="#ust"><img src="gorsel/simge.png" alt="" width="36" height="36"><span>Harabe Games</span></a>
+  <a class="yol" href="#karakter">Karakterin</a>
+  <a class="yol" href="#oyna">Hemen oyna</a>
+  <a class="yol" href="#oyunlar">Oyunlar</a>
+  <a class="yol" href="#mini">Mini oyunlar</a>
+  <a class="yol" href="#guvenlik">Güvenlik</a>
+  <button class="ses" id="ses" type="button" aria-pressed="true" aria-label="Ses" title="Sesi aç ya da kapat"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.500V5.500L7.500 9.500z" fill="currentColor"/><path class="dalga" d="M15.500 9a4.500 4.500 0 0 1 0 6M18.500 6.500a8.500 8.500 0 0 1 0 11"/><path class="carpi" d="M16 9.500l5 5M21 9.500l-5 5"/></svg></button>
+  <a class="dugme kucuk" data-indir data-kisa="Yakında">İndir</a>
+</nav>
+
+<main id="icerik">
+<header class="dukkan" id="ust">
+  <div class="giris">
+    <h1>Topla arkadaşlarını, oda kur, oyna.</h1>
+    <div class="al">
+      <p>Üç Türkçe oyun, 28 mini oyun ve turnuva tek kurulumda. Hepsi ücretsiz.</p>
+      <a class="dugme" data-indir>Windows için indir</a>
+      <p class="kunye"><b data-sayi hidden></b> <span>Windows 10 ve 11, 404 MB</span></p>
+    </div>
+  </div>
+  <div class="sahne">
+    <div class="yedek" aria-hidden="true"><img class="kisi-kaynak" src="gorsel/kisi/0.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/1.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/2.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/3.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/4.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/5.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/6.webp" alt=""><img class="kisi-kaynak" src="gorsel/kisi/7.webp" alt=""></div>
+    <canvas id="ekip" aria-hidden="true"></canvas>
+    <div id="dokun"></div>
+    <p class="ipucu" id="ipucu">Karakterleri tutup fırlatabilirsin</p>
+    <p class="balon" id="balon" role="status" hidden></p>
+  </div>
+  <div class="kepenk" id="kepenk"><button id="kol" type="button"><span>Kepengi çek, ekip değişsin</span></button></div>
+</header>
+
+<section class="atolye" id="karakter">
+  <div class="kaide"><img id="onYedek" src="gorsel/kisi/0.webp" alt="" hidden><canvas id="on" role="img" aria-label="Seçtiğin karakter"></canvas><p>Döndürmek için sürükle</p></div>
+  <div class="secim">
+    <h2>Oyuna kim olarak gireceksin?</h2>
+    <p class="on-yazi">Sekiz tipten başla, rengini ve aksesuarını seç. Oyunun içinde saçtan ayakkabıya kadar çok daha fazla ayar var.</p>
+    <fieldset><legend>Tip: <b id="tipAd"></b></legend><div class="tipler" id="tipler"></div></fieldset>
+    <fieldset><legend>Renk: <b id="renkAd"></b></legend><div class="renkler" id="renkler"></div></fieldset>
+    <div class="ikili">
+      <label>Şapka<select id="sapka"></select></label>
+      <label>Gözlük<select id="gozluk"></select></label>
+    </div>
+    <div class="hareketler" id="hareketler" role="group" aria-label="Hareketler"></div>
+    <div class="son-dugme"><button class="dugme" id="rastgele" type="button">Rastgele biri yap</button><button class="dugme acik-d" id="yolla" type="button">Dükkâna yolla</button></div>
+  </div>
+</section>
+
+<section class="oyna" id="oyna">
+  <canvas id="saha" role="img" aria-label="Altın yağan düğün salonu, karakterin ve rakibin"></canvas>
+  <div class="tablo" id="tablo" hidden><p><span>Sen</span><b id="skor">0</b></p><p class="sure"><span>Süre</span><b id="sure">30</b></p><p><span>Pala Nuri</span><b id="rakip">0</b></p></div>
+  <div class="perde" id="perde">
+    <h2 id="oynaBas">İndirmeden bir el oyna</h2>
+    <p id="oynaYazi" role="status">Yaptığın karakterle düğünde altın topla. Bilezik 5 altın, terlik yersen 3 altın düşer. Pala Nuri de peşinde.</p>
+    <button class="dugme" id="basla" type="button">Başla</button>
+    <p class="tuslar">Fareyi ya da parmağını gezdir. Klavyede sol ve sağ ok.</p>
+  </div>
+</section>
+
+<section class="sokak" id="oyunlar" aria-label="Oyunlar">
+  <div class="manzara" id="manzara">
+    <img data-o="kaporayi" src="gorsel/kaporayi-kaptik-kapak.jpg" alt="">
+    <img data-o="sureniz" src="gorsel/sureniz-doldu-kapak.jpg" alt="">
+    <img data-o="takilar" src="gorsel/takilar-nerede-kapak.jpg" alt="">
+  </div>
+  <canvas id="toz" aria-hidden="true"></canvas>
+  <div class="tanit">
+    <article id="p-kaporayi" role="tabpanel" aria-labelledby="s-kaporayi"><img src="gorsel/kaporayi-kaptik-logo.png" alt="Kaporayı Kaptık"><p>Emlakçısınız. Dökülen evi ucuza alın, onarın, alıcıyı ikna edip satın.</p><b>1-8 kişi</b></article>
+    <article id="p-sureniz" role="tabpanel" aria-labelledby="s-sureniz"><img src="gorsel/sureniz-doldu-logo.png" alt="Süreniz Doldu!"><p>Gündüz dükkânını işlet, akşam mahkemede hesap ver. Yalan serbest, yakalanmak pahalı.</p><b>1-8 kişi</b></article>
+    <article id="p-takilar" role="tabpanel" aria-labelledby="s-takilar"><img src="gorsel/takilar-nerede-logo.png" alt="Takılar Nerede?"><p>Düğünde garsonsunuz. Aranızdan biri takıları çalıyor.</p><b>2-10 kişi</b></article>
+  </div>
+  <div class="kapilar" role="tablist" aria-label="Oyun seç">
+    <button role="tab" id="s-kaporayi" data-o="kaporayi" aria-controls="p-kaporayi">Kaporayı Kaptık</button>
+    <button role="tab" id="s-sureniz" data-o="sureniz" aria-controls="p-sureniz">Süreniz Doldu!</button>
+    <button role="tab" id="s-takilar" data-o="takilar" aria-controls="p-takilar">Takılar Nerede?</button>
+  </div>
+</section>
+
+<section class="mini" id="mini">
+  <div class="mini-bas">
+    <h2>Kavga çıkmasın, çark seçsin</h2>
+    <p>Salonda 28 mini oyun var. Kartı çevir, kuralını oku. Kişi eksikse yerini botlar doldurur.</p>
+    <button class="dugme" id="cark" type="button">Rastgele oyun seç</button>
+    <p class="sonuc" id="sonuc" role="status"></p>
+  </div>
+  <div class="duvar" id="duvar"><button class="kart" type="button" aria-pressed="false" data-ad="Çatı Kavgası"><span><span class="on"><img src="gorsel/mini/cati.jpg" alt="" loading="lazy"><b>Çatı Kavgası</b></span><span class="arka">Son kalan kazanır. Rakiplerini çatıdan it, kopan kiremitlere basma.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Araba Yarışı"><span><span class="on"><img src="gorsel/mini/yaris.jpg" alt="" loading="lazy"><b>Araba Yarışı</b></span><span class="arka">Pazar arabalarıyla üç tur. Çay turbo yapar, terlik öndekini vurur, karpuz kabuğu arkadakini kaydırır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Engel Koşusu"><span><span class="on"><img src="gorsel/mini/kosu.jpg" alt="" loading="lazy"><b>Engel Koşusu</b></span><span class="arka">Boşluklardan atla, dönen oklavalardan ve sallanan tokmaklardan kaç, bitişe ilk sen var.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Düdüklü Tencere"><span><span class="on"><img src="gorsel/mini/bomba.jpg" alt="" loading="lazy"><b>Düdüklü Tencere</b></span><span class="arka">Tencere kimdeyse o yakalar. Patlamadan başkasına ver, elinde patlayan elenir.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kilim"><span><span class="on"><img src="gorsel/mini/renk.jpg" alt="" loading="lazy"><b>Kilim</b></span><span class="arka">Söylenen renkteki kareye koş. Süre bitince öbür renkler düşer.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Oklava"><span><span class="on"><img src="gorsel/mini/oklava.jpg" alt="" loading="lazy"><b>Oklava</b></span><span class="arka">Sinide dönen oklavaların üstünden atla. Gittikçe hızlanırlar, son kalan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Altın Kapmaca"><span><span class="on"><img src="gorsel/mini/altin.jpg" alt="" loading="lazy"><b>Altın Kapmaca</b></span><span class="arka">Yağan altınları topla. Omuz yiyen altınlarını düşürür. Süre bitince en çok altını olan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Domates Savaşı"><span><span class="on"><img src="gorsel/mini/domates.jpg" alt="" loading="lazy"><b>Domates Savaşı</b></span><span class="arka">Rakiplerine domates at, her isabet bir puan. Domatesin bitince kasalardan al.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Boya Kapmaca"><span><span class="on"><img src="gorsel/mini/boya.jpg" alt="" loading="lazy"><b>Boya Kapmaca</b></span><span class="arka">Bastığın yer senin rengine boyanır. Süre bitince en çok kareyi boyayan kazanır. Rulo bulursan geniş boyarsın.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Tank Savaşı"><span><span class="on"><img src="gorsel/mini/tank.jpg" alt="" loading="lazy"><b>Tank Savaşı</b></span><span class="arka">Karton tankına bin, herkesin üç canı var. Mermiler duvardan bir kez seker, son kalan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Yün Yumağı"><span><span class="on"><img src="gorsel/mini/yumak.jpg" alt="" loading="lazy"><b>Yün Yumağı</b></span><span class="arka">Yumağın hiç durmaz, arkanda ip bırakır. İpe değen can kaybeder, sıkışırsan üstünden zıpla.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Nine Uyanmasın"><span><span class="on"><img src="gorsel/mini/nine.jpg" alt="" loading="lazy"><b>Nine Uyanmasın</b></span><span class="arka">Nine uyurken koş, uyanınca kıpırdama. Yakalanan terliği yer ve geri uçar. Bitişe ilk varan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Sandalye Kapmaca"><span><span class="on"><img src="gorsel/mini/sandalye.jpg" alt="" loading="lazy"><b>Sandalye Kapmaca</b></span><span class="arka">Müzik çalarken dön, susunca boş sandalyeye koş. Her turda ayakta kalan elenir.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kral Tacı"><span><span class="on"><img src="gorsel/mini/tac.jpg" alt="" loading="lazy"><b>Kral Tacı</b></span><span class="arka">Taç kimdeyse o puan toplar. Omuz atan tacı alır. Süre bitince en çok puanı olan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Bisküvi Kırılıyor"><span><span class="on"><img src="gorsel/mini/biskuvi.jpg" alt="" loading="lazy"><b>Bisküvi Kırılıyor</b></span><span class="arka">Bastığın bisküvi kırılıp düşer. Dört kat var, hepsinden düşen çayı boylar.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Çarpışan Arabalar"><span><span class="on"><img src="gorsel/mini/carpis.jpg" alt="" loading="lazy"><b>Çarpışan Arabalar</b></span><span class="arka">Rakiplerini pistten dışarı it. Kenarlar bir bir kopar, son kalan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Yakar Top"><span><span class="on"><img src="gorsel/mini/yakar.jpg" alt="" loading="lazy"><b>Yakar Top</b></span><span class="arka">Seken toplardan kaç. Gittikçe çoğalır ve hızlanırlar, herkesin üç canı var.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Ters Yüz"><span><span class="on"><img src="gorsel/mini/ters.jpg" alt="" loading="lazy"><b>Ters Yüz</b></span><span class="arka">Kendiliğinden koşarsın, Boşluk yerçekimini çevirir. Tabanda delik varsa tavana, tavanda varsa tabana geç.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kutu Kutu"><span><span class="on"><img src="gorsel/mini/kutu.jpg" alt="" loading="lazy"><b>Kutu Kutu</b></span><span class="arka">Kalabalıktaki kutulardan biri sensin. Gerçek oyuncunun kutusunu bulup vur, 3 puan al. Boş kutuya vurursan yerin belli olur.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Halay"><span><span class="on"><img src="gorsel/mini/halay.jpg" alt="" loading="lazy"><b>Halay</b></span><span class="arka">Ok çizgiye gelince o yöne bas. Üst üste doğru adım daha çok puan getirir, mendil birincide.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kanca"><span><span class="on"><img src="gorsel/mini/kanca.jpg" alt="" loading="lazy"><b>Kanca</b></span><span class="arka">Halkadan halkaya sallanarak bitişe ilk sen var. Doğru anda bırakan uzağa uçar.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kartopu"><span><span class="on"><img src="gorsel/mini/kartopu.jpg" alt="" loading="lazy"><b>Kartopu</b></span><span class="arka">Topun yuvarlandıkça büyür, büyük top küçüğü savurur. Buz kenardan kopar, son kalan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Cam Köprü"><span><span class="on"><img src="gorsel/mini/kopru.jpg" alt="" loading="lazy"><b>Cam Köprü</b></span><span class="arka">Her sırada camlardan yalnız biri sağlam. Yolu aklında tut ya da öndekini izle, karşıya ilk sen geç.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Duvardan Geç"><span><span class="on"><img src="gorsel/mini/duvar.jpg" alt="" loading="lazy"><b>Duvardan Geç</b></span><span class="arka">Üstüne duvarlar geliyor. Boşluğun önüne geç ya da alçak bloktan zıpla, çarpan suya düşer.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Çaycının Tepsisi"><span><span class="on"><img src="gorsel/mini/tepsi.jpg" alt="" loading="lazy"><b>Çaycının Tepsisi</b></span><span class="arka">Tepsi ağır olan yana yatar. Demliklerden kaç, yukarı tırman, son kalan kazanır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Kadraja Gir"><span><span class="on"><img src="gorsel/mini/kadraj.jpg" alt="" loading="lazy"><b>Kadraja Gir</b></span><span class="arka">Fotoğraf çekilirken çerçevenin içinde ol. Yıldızın üstünde duran 3 puan alır.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Gece Bekçisi"><span><span class="on"><img src="gorsel/mini/bekci.jpg" alt="" loading="lazy"><b>Gece Bekçisi</b></span><span class="arka">Karanlıkta tatlıları topla, sepete bırakınca puan olur. Fenere yakalanan elindekini düşürür.</span></span></button>
+<button class="kart" type="button" aria-pressed="false" data-ad="Define"><span><span class="on"><img src="gorsel/mini/define.jpg" alt="" loading="lazy"><b>Define</b></span><span class="arka">Kumu kaz, gömüyü bul. Kırmızı iz gömüye bir adım, mavi iz uzak demek. Başkasının izini de kullan.</span></span></button></div>
+</section>
+
+<section class="film">
+  <div class="film-bas"><h2>İki dakikada ne olduğunu gör</h2><a class="dugme" data-indir>Windows için indir</a></div>
+  <video controls preload="none" poster="gorsel/sureniz-doldu-kapak.jpg" src="fragman.mp4"></video>
+</section>
+
+<section class="guven" id="guvenlik">
+  <div class="guven-bas">
+    <h2>İndirdiğin dosya temiz mi?</h2>
+    <p>Tanımadığın birinin dosyasını açmadan önce kontrol etmen doğru. Ne yaptığımızı, neyi yapamadığımızı ve senin nasıl bakacağını buraya yazdık.</p>
+  </div>
+
+  <div class="kapi">
+    <canvas id="bekci" role="img" aria-label="Güneş gözlüklü bekçi"></canvas>
+    <div class="birak" id="birak" data-boy="424046172">
+      <h3>Kapıda bekçi var</h3>
+      <p>İndirdiğin kurulum dosyasını buraya sürükle, taradığımız dosyayla aynı mı baksın. Dosya bilgisayarından çıkmaz.</p>
+      <label class="dugme">Dosyayı seç<input id="dosya" type="file" accept=".exe"></label>
+      <div class="cubuk"><i id="okunan"></i></div>
+      <p class="kontrol" id="kontrol" role="status"></p>
+    </div>
+    <dl class="kunyeler">
+      <div><dt>Virüs taraması</dt><dd><strong>Tehdit bulunmadı</strong>Microsoft Defender, 28 Aralık 2026, virüs listesi 1.467.206.0</dd></div>
+      <div><dt>Sunucudaki dosya</dt><dd data-ayni>Site yayına girince GitHub’daki dosyanın parmak izi burada kendiliğinden karşılaştırılır.</dd></div>
+      <div><dt>Dosya</dt><dd>Harabe-Games-Kurulum.exe, 424.046.172 bayt</dd></div>
+    </dl>
+  </div>
+
+  <div class="asama" id="asama">
+    <h3>Bilgisayarında adım adım ne yapar?</h3>
+    <div class="basamak" role="tablist" aria-label="Aşama seç">
+      <button role="tab" type="button" id="a-kur" aria-controls="b-kur">Kurarken</button>
+      <button role="tab" type="button" id="a-ac" aria-controls="b-ac">Açıkken</button>
+      <button role="tab" type="button" id="a-oda" aria-controls="b-oda">Arkadaşınla oynarken</button>
+      <button role="tab" type="button" id="a-yeni" aria-controls="b-yeni">Güncellenirken</button>
+      <button role="tab" type="button" id="a-sil" aria-controls="b-sil">Silince</button>
+    </div>
+    <ul id="b-kur" role="tabpanel" aria-labelledby="a-kur">
+      <li><b>Yönetici izni istemez.</b> Yalnız senin Windows hesabına kurulur.</li>
+      <li><b>Şu iki klasöre yazar.</b> Program <code>%LOCALAPPDATA%\Programs\Harabe Games</code>, oyunlar ve kayıtlar <code>%APPDATA%\Harabe</code>.</li>
+      <li><b>Masaüstüne ve Başlat menüsüne kısayol koyar.</b> “Yüklü uygulamalar” listesinde görünsün diye tek bir kayıt ekler.</li>
+      <li><b>Başka program kurmaz.</b> Araç çubuğu ya da reklam yok.</li>
+    </ul>
+    <ul id="b-ac" role="tabpanel" aria-labelledby="a-ac">
+      <li><b>Hesap istemez.</b> Şifre, telefon, kart sormaz. Soran bir ekran görürsen bizden değildir.</li>
+      <li><b>Windows açılırken kendiliğinden başlamaz.</b></li>
+      <li><b>Kamerayı açamaz.</b> Kamera isteği kodda reddedilir. Mikrofon yalnız sesli sohbet içindir.</li>
+      <li><b>Oyunun iç sunucusu yalnız kendi bilgisayarına açıktır.</b> Evdeki öbür cihazlar ona bağlanamaz.</li>
+    </ul>
+    <ul id="b-oda" role="tabpanel" aria-labelledby="a-oda">
+      <li><b>Önce doğrudan bağlanır.</b> O zaman arkadaşının bilgisayarı internet adresini (IP) görebilir. Oda kodunu yalnız tanıdığına ver.</li>
+      <li><b>Doğrudan olmazsa ortak noktalardan geçer.</b> HiveMQ, EMQX gibi herkese açık haberleşme sunucuları kullanılır. Oyun verisi oda kodundan üretilen anahtarla (AES-256) şifrelenir.</li>
+      <li><b>Adres bulmak için Google ve Sipgate’in STUN sunucularına sorar.</b> Görüntülü görüşme programları da böyle yapar.</li>
+      <li><b>Odada YouTube’dan müzik açılırsa</b> bilgisayarın YouTube’a bağlanır.</li>
+    </ul>
+    <ul id="b-yeni" role="tabpanel" aria-labelledby="a-yeni">
+      <li><b>Güncelleme listesi imzalıdır.</b> İmza bizim anahtarımızla tutmazsa liste hiç okunmaz.</li>
+      <li><b>İnen her paketin parmak izine bakılır.</b></li>
+      <li><b>Paket stüdyonun bilgisayarından doğrudan gelebilir.</b> O sırada internet adresini görebiliriz.</li>
+      <li><b>İstemezsen kapat.</b> Ayarlar’da “kendiliğinden güncellensin” kutusu var.</li>
+    </ul>
+    <ul id="b-sil" role="tabpanel" aria-labelledby="a-sil">
+      <li><b>Windows’un “Yüklü uygulamalar” listesinden kaldırılır.</b> Program, oyunlar, kısayollar ve kayıt silinir.</li>
+      <li><b>Oyun kayıtların ve ayarların kalır.</b> Yeniden kurarsan kaldığın yerden sürer.</li>
+      <li><b>Onları da silmek için</b> <code>%APPDATA%\Harabe</code> klasörünü sil.</li>
+    </ul>
+  </div>
+
+  <div class="sayim">
+    <div>
+      <h3>Bize ne gönderir?</h3>
+      <p>Hangi oyunun ne kadar oynandığını sayarız. Adın ve yazdıkların bu pakette yoktur. Paket yalnız bizim açabileceğimiz biçimde şifrelenir. Taşıyan sunucular, girdiğin her site gibi, internet adresini görebilir.</p>
+      <label class="anahtar"><input type="checkbox" id="sayimAc" checked> Oynama süremi isimsiz say</label>
+      <p class="ufak">Aynı kutu uygulamanın Ayarlar bölümünde. Burada denemek gerçek ayarını değiştirmez.</p>
+    </div>
+    <div class="paket" id="paket">
+      <p>Örnek paket</p>
+      <dl><div><dt>Rastgele numara</dt><dd>7c1e…b04a</dd></div><div><dt>Oyun ve sürümü</dt><dd>Takılar Nerede? 1.6.1</dd></div><div><dt>Gün gün süre, son 60 gün</dt><dd>28 Aralık: 42 dakika</dd></div><div><dt>Toplam süre</dt><dd>3 saat 10 dakika</dd></div><div><dt>Odadaki kişi</dt><dd>5</dd></div><div><dt>Açılış sayısı</dt><dd>12</dd></div><div><dt>İlk ve son açılış</dt><dd>25 Aralık, 28 Aralık</dd></div></dl>
+      <strong id="paketYok" hidden>Kapalı. Sayım paketi gitmez.</strong>
+    </div>
+  </div>
+
+  <div class="sorular">
+    <h3>Daha fazlası</h3>
+    <details><summary>Neyi yapamadık? <strong class="yok">Bilmen gerekenler</strong></summary>
+      <p><b>Dijital imzamız yok.</b> Ücretli olduğu için alamadık. Windows bu yüzden “bilinmeyen yayıncı” diye uyarabilir.</p>
+      <p><b>Taramayı tek programla yaptık.</b> Microsoft Defender temiz dedi, bağımsız bir şirket incelemedi. Hiçbir tarama yüzde yüz garanti vermez.</p>
+      <p><b>Kaynak kod herkese açık değil.</b> Burada yazanları kendi kodumuza bakarak yazdık.</p></details>
+    <details><summary>Dosyayı kendin nasıl kontrol edersin? <strong>PowerShell</strong></summary>
+      <p>PowerShell’i aç, bu satırı yapıştır:</p>
+      <div class="kod"><code id="komut">Get-FileHash "$HOME\Downloads\Harabe-Games-Kurulum.exe"</code><button type="button" data-kopya="komut">Kopyala</button></div>
+      <p>Çıkan yazı bununla aynıysa dosya bizim taradığımız dosyadır:</p>
+      <div class="kod"><code id="iz">C03FE11A77166646C1CDA7C2531E25FC97C6572A446F46BDE1EA7ECC8677511B</code><button type="button" data-kopya="iz">Kopyala</button></div></details>
+    <details><summary>Başka virüs programlarına nasıl sorarsın? <strong>VirusTotal</strong></summary><p>Dosyayı <a href="https://www.virustotal.com/gui/home/upload" target="_blank" rel="noopener">virustotal.com</a> adresine yükle, onlarca program aynı anda baksın. Bir iki program bilinmeyen dosyaya yanlış alarm verebilir. Çoğu uyarıyorsa açma ve bize yaz.</p></details>
+    <details><summary>Windows uyarı verirse ne yapmalısın?</summary><p>Önce yukarıdaki bekçiye sor. Parmak izi tutuyorsa “Ek bilgi”, sonra “Yine de çalıştır” de. Tutmuyorsa açma, dosyayı sil.</p></details>
+    <details><summary>Dosyayı başka yerden indirsen olur mu?</summary><p>Olmaz. Discord’da, dosya paylaşım sitelerinde ya da bir videonun altında gördüğün kopya değiştirilmiş olabilir. Yalnız bu sayfadan indir.</p></details>
+  </div>
+</section>
+
+<section class="kur" id="kurulum">
+  <h2>Üç adımda kur</h2>
+  <ol>
+    <li><b>İndir ve aç</b>Harabe-Games-Kurulum.exe dosyasına çift tıkla.</li>
+    <li><b>Windows uyarırsa</b>Dosyayı <a href="#guvenlik">bekçiye göster</a>. Tutuyorsa “Ek bilgi”, sonra “Yine de çalıştır” de.</li>
+    <li><b>Kur’a bas</b>Üç oyun birlikte kurulur. Kurarken 1,5 GB boş yer gerekir, sonra yaklaşık 1 GB kaplar.</li>
+  </ol>
+  <a class="dugme" data-indir>Windows için indir</a>
+</section>
+</main>
+<footer>Harabe Games, Abdullah Doğan. 17 yaşında bir öğrencinin yaptığı oyunlar.</footer>
+<script src="sahne.js"></script>
+<script src="sayfa.js"></script>
+</body>
+</html>
