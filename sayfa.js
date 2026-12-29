@@ -43,6 +43,14 @@ for (const b of sec('[data-kopya]')) b.onclick = async () => {
 // Bağış adresi yokken düğme bunu açıkça söyler
 document.getElementById('destekYok')?.addEventListener('click', () => { document.getElementById('paylasYazi').textContent = 'Düşünmen bile yeter, sağ ol. Bağış sayfası hazırlanıyor. O zamana kadar en büyük destek, oyunları bir arkadaşına göstermen.'; });
 
+// Bağış penceresi: marka.json içinde IBAN varsa sayfada bulunur
+const bagis = document.getElementById('bagis');
+if (bagis) {
+  document.getElementById('bagisAc').onclick = () => bagis.showModal();
+  document.getElementById('bagisKapat').onclick = () => bagis.close();
+  bagis.onclick = e => { if (e.target === bagis) bagis.close(); };
+}
+
 // Paylaş: telefonda paylaşım penceresi, yoksa adresi kopyalar
 document.getElementById('paylas').onclick = async () => {
   const url = 'https://harabegames.github.io/', d = document.getElementById('paylasYazi');
